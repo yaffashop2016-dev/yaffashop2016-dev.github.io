@@ -354,6 +354,7 @@ a.material:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(217,79,1
 
 footer{margin-top:64px;border-top:1px solid var(--line);background:rgba(255,255,255,.7)}
 .foot{padding:30px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:grid;gap:10px}
+.foot-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:6px 24px}
 .foot .brandline{font-weight:900}
 .foot p{margin:0;color:var(--muted);font-size:13.5px;line-height:1.8}
 .foot nav{display:flex;flex-wrap:wrap;gap:4px}
@@ -724,16 +725,15 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:rgba(255,255,
 
 <footer>
   <div class="wrap foot">
-    <div class="brandline">椏法工作室 Yaffa Studio／SummerM</div>
-    <nav aria-label="頁尾導覽">
-      <a href="#home">首頁</a><a href="#about">關於</a><a href="#works">作品</a>
-      <a href="#services">服務</a><a href="#materials">素材</a><a href="#contact">聯絡</a>
-    </nav>
-    <nav aria-label="頁尾公開連結">
-      <a href="https://lin.ee/qXy0cQM" target="_blank" rel="noopener">LINE 官方帳號 @482wdgfp ↗</a>
-    </nav>
-    <p>本頁工作室氛圍圖、服務圖與素材入口圖皆為 AI 生成展示圖，僅供版面展示、非販售商品；作者插畫取自現有官方網站。素材網站已可進入瀏覽，購買仍為佔位；正式販售與授權說明以素材網站公告為準。</p>
+    <div class="foot-top">
+      <div class="brandline">椏法工作室 Yaffa Studio／SummerM</div>
+      <nav aria-label="頁尾導覽">
+        <a href="#home">首頁</a><a href="#about">關於</a><a href="#works">作品</a>
+        <a href="#services">服務</a><a href="#materials">素材</a><a href="#contact">聯絡</a>
+      </nav>
+    </div>
     <p>© SummerM · 椏法工作室 Yaffa Studio — 把點子孵化成溫柔的實體 🌸</p>
+    <p>本頁工作室氛圍圖、服務圖與素材入口圖皆為 AI 生成展示圖，僅供版面展示、非販售商品；作者插畫取自現有官方網站。素材網站已可進入瀏覽，購買仍為佔位；正式販售與授權說明以素材網站公告為準。</p>
   </div>
 </footer>
 
