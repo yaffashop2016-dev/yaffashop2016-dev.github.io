@@ -229,6 +229,57 @@ h2{font-size:clamp(27px,4vw,38px);margin:0 0 10px;font-weight:900;line-height:1.
 @media(max-width:640px){.contact-card{padding:28px 22px}}
 @media(max-width:420px){.links{grid-template-columns:1fr}}
 
+/* contact form */
+.contact-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 24px}
+.contact-card .contact-meta .reply{margin:0}
+.email-link{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--pink-deep);text-decoration:none;
+  font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px;overflow-wrap:anywhere;transition:transform .15s ease}
+.email-link:hover{transform:translateY(-2px)}
+.form-card{background:rgba(255,255,255,.96);color:var(--ink);border-radius:26px;padding:28px;margin-bottom:22px;
+  box-shadow:0 16px 36px rgba(91,58,142,.22)}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.field{display:flex;flex-direction:column;gap:8px;min-width:0}
+.field.full{grid-column:1/-1}
+.field label,.needs legend{font-weight:800;font-size:14.5px;color:var(--purple)}
+.field input,.field textarea{width:100%;min-width:0;font:inherit;font-size:15.5px;color:var(--ink);
+  background:#fffafc;border:1.5px solid var(--line);border-radius:14px;padding:13px 15px;min-height:50px}
+.field textarea{resize:vertical;line-height:1.7}
+.field input::placeholder,.field textarea::placeholder{color:#b39dbd}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-soft);background:#fff}
+.needs{border:0;margin:0;padding:0;min-width:0}
+.needs legend{padding:0;margin-bottom:10px}
+.needs-chips{display:flex;flex-wrap:wrap;gap:10px}
+.need-chip{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1.5px solid var(--line);
+  border-radius:999px;padding:10px 15px;font-weight:700;font-size:14.5px;color:var(--ink);cursor:pointer;min-height:44px}
+.need-chip input{width:17px;height:17px;min-height:0;padding:0;border:0;background:transparent;flex:none;accent-color:var(--pink-deep);margin:0;cursor:pointer}
+.need-chip input:focus{border:0;background:transparent;box-shadow:none}
+.need-chip:has(input:checked){background:linear-gradient(120deg,var(--pink-deep),var(--lav));border-color:transparent;color:#fff}
+.need-chip:has(input:checked) input{accent-color:#fff}
+.need-chip:has(input:focus-visible){outline:3px solid var(--blue);outline-offset:2px}
+.form-error{margin:16px 0 0;padding:12px 16px;border-radius:14px;background:#ffe9f1;border:1px solid #f6c3d8;
+  color:var(--pink-deep);font-weight:700;font-size:14.5px;line-height:1.6}
+.contact-card .form-card .form-error{max-width:none}
+.submit-btn{width:100%;margin-top:20px;border:0;cursor:pointer;font:inherit;font-weight:800;font-size:16px;color:#fff;
+  min-height:54px;padding:15px 24px;border-radius:999px;
+  background:linear-gradient(120deg,var(--pink-deep),var(--pink) 55%,var(--lav));
+  box-shadow:0 12px 26px rgba(217,79,134,.3);transition:transform .15s ease,opacity .15s ease}
+.submit-btn:hover:not(:disabled){transform:translateY(-2px)}
+.submit-btn:disabled{opacity:.65;cursor:wait;transform:none}
+.success-box{text-align:center;padding:38px 28px}
+.success-box .success-icon{font-size:40px;line-height:1;display:block;margin-bottom:14px}
+.success-box h3{margin:0 0 10px;font-size:25px;color:var(--purple)}
+.contact-card .success-box p{color:var(--muted);max-width:none;margin:0 auto 22px;line-height:1.85;font-size:15.5px}
+.again-btn{border:1.5px solid var(--line);background:#fff;color:var(--purple);cursor:pointer;font:inherit;
+  font-weight:800;font-size:15px;padding:13px 26px;border-radius:999px;min-height:50px;transition:transform .15s ease}
+.again-btn:hover{transform:translateY(-2px);background:var(--pink-soft);color:var(--pink-deep)}
+@media(max-width:640px){
+  .form-card{padding:22px 18px;border-radius:22px}
+  .form-grid{grid-template-columns:1fr}
+  .need-chip{font-size:14px;padding:9px 13px}
+  .success-box{padding:30px 20px}
+}
+@media(prefers-reduced-motion:reduce){.email-link,.submit-btn,.again-btn{transition:none}}
+
 footer{margin-top:64px;border-top:1px solid var(--line);background:rgba(255,255,255,.7)}
 .foot{padding:30px 0 calc(44px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:grid;gap:10px}
 .foot .brandline{font-weight:900}
@@ -525,7 +576,50 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:rgba(255,255,
         <span class="sec-tag" style="background:rgba(255,255,255,.22);color:#fff">CONTACT · 聯絡</span>
         <h2>寫信給我</h2>
         <p>有任何委託需求，或是只想聊聊相關資訊？<br>隨時寫信給我，或從下面的公開連結找到我。</p>
-        <span class="reply">✨ 工作空檔 1–2 個工作天內回覆</span>
+        <div class="contact-meta">
+          <span class="reply">✨ 工作空檔 1–2 個工作天內回覆</span>
+          <a class="email-link" href="mailto:yaffashop2016@gmail.com">✉ yaffashop2016@gmail.com</a>
+        </div>
+        <form class="form-card" id="contact-form">
+          <div class="form-grid">
+            <div class="field">
+              <label for="name">稱呼（或公司名稱）（必填）</label>
+              <input type="text" id="name" name="name" placeholder="請輸入您的稱呼" required autocomplete="name">
+            </div>
+            <div class="field">
+              <label for="email">Email（必填）</label>
+              <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email">
+            </div>
+            <div class="field full">
+              <label for="line">Line</label>
+              <input type="text" id="line" name="line" placeholder="選填，例如：yaffashop2016">
+            </div>
+            <fieldset class="needs field full">
+              <legend>需求類型（可多選）</legend>
+              <div class="needs-chips">
+                <label class="need-chip"><input type="checkbox" name="needs" value="網站建置／頁面整理">網站建置／頁面整理</label>
+                <label class="need-chip"><input type="checkbox" name="needs" value="電商商品上架">電商商品上架</label>
+                <label class="need-chip"><input type="checkbox" name="needs" value="社群內容整理">社群內容整理</label>
+                <label class="need-chip"><input type="checkbox" name="needs" value="品牌視覺編排">品牌視覺編排</label>
+                <label class="need-chip"><input type="checkbox" name="needs" value="HTML 管理工具">HTML 管理工具</label>
+                <label class="need-chip"><input type="checkbox" name="needs" value="客製化印刷相關">客製化印刷相關</label>
+                <label class="need-chip"><input type="checkbox" name="needs" value="其他需求／報價">其他需求／報價</label>
+              </div>
+            </fieldset>
+            <div class="field full">
+              <label for="description">留言描述</label>
+              <textarea id="description" name="description" rows="4" placeholder="請分享您的委託需求、想法或想聊聊的內容..." required></textarea>
+            </div>
+          </div>
+          <p class="form-error" id="form-error" role="alert" hidden></p>
+          <button class="submit-btn" type="submit" id="contact-submit">送出需求訊息</button>
+        </form>
+        <div class="form-card success-box" id="contact-success" hidden>
+          <span class="success-icon" aria-hidden="true">💌</span>
+          <h3>謝謝您的訊息！</h3>
+          <p>訊息已成功寄到我的信箱，我會盡快為您送上熱騰騰的回信！🍵</p>
+          <button class="again-btn" type="button" id="contact-again">再次留言</button>
+        </div>
         <div class="links">
           <a class="link-card" href="https://vocus.cc/salon/summerm" target="_blank" rel="noopener">
             <b>方格子沙龍 <span class="arrow">↗</span></b><span>vocus.cc/salon/summerm</span>
@@ -603,6 +697,70 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:rgba(255,255,
     document.querySelectorAll('.reveal').forEach(function(el){reveal.observe(el);});
   }else{
     document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+  }
+
+  // contact form (Web3Forms)
+  var form=document.getElementById('contact-form');
+  if(form){
+    var successBox=document.getElementById('contact-success');
+    var submitBtn=document.getElementById('contact-submit');
+    var againBtn=document.getElementById('contact-again');
+    var formError=document.getElementById('form-error');
+    var submitting=false;
+    function restoreBtn(){
+      submitting=false;
+      submitBtn.disabled=false;
+      submitBtn.textContent='送出需求訊息';
+    }
+    function showError(msg){
+      formError.textContent=msg;
+      formError.hidden=false;
+      formError.scrollIntoView({block:'nearest'});
+    }
+    form.addEventListener('submit',function(e){
+      e.preventDefault();
+      if(submitting)return;
+      var name=document.getElementById('name').value.trim();
+      var email=document.getElementById('email').value.trim();
+      var line=document.getElementById('line').value.trim();
+      var description=document.getElementById('description').value;
+      var formData=new FormData();
+      formData.append('name',name);
+      formData.append('email',email);
+      formData.append('line',line);
+      form.querySelectorAll('input[name="needs"]:checked').forEach(function(cb){
+        formData.append('needs',cb.value);
+      });
+      formData.append('description',description);
+      formData.append('access_key','3622fc0e-33a2-4f9e-a23d-c29623575837');
+      formData.append('subject','網站聯絡表單 - 來自 '+name);
+      submitting=true;
+      formError.hidden=true;
+      submitBtn.disabled=true;
+      submitBtn.textContent='送出中，請稍候…';
+      fetch('https://api.web3forms.com/submit',{
+        method:'POST',
+        body:formData
+      }).then(function(res){
+        return res.json().catch(function(){return {};}).then(function(json){
+          if(res.ok&&(json.success===true||json.message)){
+            form.hidden=true;
+            successBox.hidden=false;
+          }else{
+            showError('送出失敗，請稍後再試或直接以 Email 聯絡。');
+          }
+        });
+      }).catch(function(){
+        showError('網路錯誤，請稍後再試。');
+      }).then(restoreBtn,restoreBtn);
+    });
+    againBtn.addEventListener('click',function(){
+      form.reset();
+      formError.hidden=true;
+      successBox.hidden=true;
+      form.hidden=false;
+      restoreBtn();
+    });
   }
 })();
 </script>
