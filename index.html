@@ -283,13 +283,15 @@ a.material:hover{transform:translateY(-3px);box-shadow:0 20px 42px rgba(217,79,1
 .contact-card p{line-height:1.9;margin:0;max-width:38em;color:#fff0f6;font-size:16.5px}
 .contact-card .reply{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);
   padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;margin:0}
-.links{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:14px}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .link-card{background:#fff;color:var(--ink);text-decoration:none;border-radius:20px;padding:20px 18px;min-height:108px;min-width:0;
   display:flex;flex-direction:column;justify-content:center;gap:4px;transition:transform .15s ease}
 .link-card:hover{transform:translateY(-3px)}
 .link-card b{font-size:17px}
 .link-card span{color:var(--muted);font-size:12.5px;font-weight:600;white-space:nowrap;line-height:1.45}
 .link-card .arrow{color:var(--pink-deep);font-weight:900}
+.link-card.wide{grid-column:1/-1;min-height:84px}
+.link-card.wide span{white-space:normal}
 @media(max-width:980px){
   .contact-layout{grid-template-columns:1fr;gap:30px}
   .contact-copy{justify-content:flex-start}
@@ -667,6 +669,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:rgba(255,255,
               <a class="link-card" href="https://buymeacoffee.com/summer3" target="_blank" rel="noopener">
                 <b>Buy Me a Coffee <span class="arrow">↗</span></b><span>請我喝杯咖啡支持</span>
               </a>
+              <a class="link-card wide" href="https://lin.ee/qXy0cQM" target="_blank" rel="noopener" aria-label="LINE 官方帳號 @482wdgfp，新品與免費試聽包通知（新分頁開啟）">
+                <b>LINE 官方帳號 <span class="arrow">↗</span></b><span>新品與免費試聽包通知 · @482wdgfp</span>
+              </a>
             </div>
           </div>
           <div class="contact-form-col">
@@ -723,6 +728,9 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:rgba(255,255,
     <nav aria-label="頁尾導覽">
       <a href="#home">首頁</a><a href="#about">關於</a><a href="#works">作品</a>
       <a href="#services">服務</a><a href="#materials">素材</a><a href="#contact">聯絡</a>
+    </nav>
+    <nav aria-label="頁尾公開連結">
+      <a href="https://lin.ee/qXy0cQM" target="_blank" rel="noopener">LINE 官方帳號 @482wdgfp ↗</a>
     </nav>
     <p>本頁工作室氛圍圖、服務圖與素材入口圖皆為 AI 生成展示圖，僅供版面展示、非販售商品；作者插畫取自現有官方網站。素材網站已可進入瀏覽，購買仍為佔位；正式販售與授權說明以素材網站公告為準。</p>
     <p>© SummerM · 椏法工作室 Yaffa Studio — 把點子孵化成溫柔的實體 🌸</p>
