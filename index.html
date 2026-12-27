@@ -214,28 +214,37 @@ h2{font-size:clamp(27px,4vw,38px);margin:0 0 10px;font-weight:900;line-height:1.
 /* contact */
 .contact-card{background:linear-gradient(125deg,var(--pink-deep),var(--lav) 62%,var(--blue));border-radius:32px;
   color:#fff;padding:40px;box-shadow:0 22px 44px rgba(217,79,134,.28)}
-.contact-card h2{color:#fff}
-.contact-card p{line-height:1.9;margin:0 0 8px;max-width:38em;color:#fff0f6}
+.contact-layout{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);gap:44px;align-items:stretch}
+.contact-copy{display:flex;flex-direction:column;gap:26px;justify-content:space-between;min-width:0}
+.contact-intro .sec-tag{margin-bottom:18px}
+.contact-form-col{min-width:0}
+.contact-card h2{color:#fff;font-size:clamp(34px,4vw,44px);margin-bottom:14px}
+.contact-card p{line-height:1.9;margin:0;max-width:38em;color:#fff0f6;font-size:16.5px}
 .contact-card .reply{display:inline-block;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);
-  padding:8px 15px;border-radius:999px;font-weight:800;font-size:13.5px;margin:12px 0 26px}
-.links{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.link-card{background:#fff;color:var(--ink);text-decoration:none;border-radius:20px;padding:18px;min-height:84px;min-width:0;
+  padding:11px 18px;border-radius:999px;font-weight:800;font-size:14px;margin:0}
+.links{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.link-card{background:#fff;color:var(--ink);text-decoration:none;border-radius:20px;padding:22px;min-height:108px;min-width:0;
   display:flex;flex-direction:column;justify-content:center;gap:4px;transition:transform .15s ease}
 .link-card:hover{transform:translateY(-3px)}
-.link-card b{font-size:16px}
+.link-card b{font-size:17px}
 .link-card span{color:var(--muted);font-size:13px;font-weight:600;overflow-wrap:anywhere;line-height:1.45}
 .link-card .arrow{color:var(--pink-deep);font-weight:900}
-@media(max-width:900px){.links{grid-template-columns:1fr 1fr}}
+@media(max-width:980px){
+  .contact-layout{grid-template-columns:1fr;gap:30px}
+  .contact-copy{justify-content:flex-start}
+  .link-card{min-height:84px;padding:18px}
+}
 @media(max-width:640px){.contact-card{padding:28px 22px}}
 @media(max-width:420px){.links{grid-template-columns:1fr}}
 
 /* contact form */
-.contact-meta{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:12px 0 24px}
+.contact-meta{display:flex;flex-direction:column;flex-wrap:wrap;gap:12px;align-items:flex-start;margin:0}
+@media(max-width:980px){.contact-meta{flex-direction:row;align-items:center}}
 .contact-card .contact-meta .reply{margin:0}
 .email-link{display:inline-flex;align-items:center;gap:7px;background:#fff;color:var(--pink-deep);text-decoration:none;
-  font-weight:800;font-size:13.5px;padding:9px 16px;border-radius:999px;overflow-wrap:anywhere;transition:transform .15s ease}
+  font-weight:800;font-size:14px;padding:11px 18px;border-radius:999px;overflow-wrap:anywhere;transition:transform .15s ease}
 .email-link:hover{transform:translateY(-2px)}
-.form-card{background:rgba(255,255,255,.96);color:var(--ink);border-radius:26px;padding:28px;margin-bottom:22px;
+.form-card{background:rgba(255,255,255,.96);color:var(--ink);border-radius:26px;padding:28px;margin:0;
   box-shadow:0 16px 36px rgba(91,58,142,.22)}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
 .field{display:flex;flex-direction:column;gap:8px;min-width:0}
@@ -573,66 +582,74 @@ footer{margin-top:64px;border-top:1px solid var(--line);background:rgba(255,255,
   <section class="block" id="contact" style="padding-bottom:20px">
     <div class="wrap">
       <div class="contact-card reveal">
-        <span class="sec-tag" style="background:rgba(255,255,255,.22);color:#fff">CONTACT · 聯絡</span>
-        <h2>寫信給我</h2>
-        <p>有任何委託需求，或是只想聊聊相關資訊？<br>隨時寫信給我，或從下面的公開連結找到我。</p>
-        <div class="contact-meta">
-          <span class="reply">✨ 工作空檔 1–2 個工作天內回覆</span>
-          <a class="email-link" href="mailto:yaffashop2016@gmail.com">✉ yaffashop2016@gmail.com</a>
-        </div>
-        <form class="form-card" id="contact-form">
-          <div class="form-grid">
-            <div class="field">
-              <label for="name">稱呼（或公司名稱）（必填）</label>
-              <input type="text" id="name" name="name" placeholder="請輸入您的稱呼" required autocomplete="name">
+        <div class="contact-layout">
+          <div class="contact-copy">
+            <div class="contact-intro">
+              <span class="sec-tag" style="background:rgba(255,255,255,.22);color:#fff">CONTACT · 聯絡</span>
+              <h2>寫信給我</h2>
+              <p>有任何委託需求，或是只想聊聊相關資訊？<br>隨時寫信給我，或從下面的公開連結找到我。</p>
             </div>
-            <div class="field">
-              <label for="email">Email（必填）</label>
-              <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email">
+            <div class="contact-meta">
+              <span class="reply">✨ 工作空檔 1–2 個工作天內回覆</span>
+              <a class="email-link" href="mailto:yaffashop2016@gmail.com">✉ yaffashop2016@gmail.com</a>
             </div>
-            <div class="field full">
-              <label for="line">Line</label>
-              <input type="text" id="line" name="line" placeholder="選填，例如：yaffashop2016">
-            </div>
-            <fieldset class="needs field full">
-              <legend>需求類型（可多選）</legend>
-              <div class="needs-chips">
-                <label class="need-chip"><input type="checkbox" name="needs" value="網站建置／頁面整理">網站建置／頁面整理</label>
-                <label class="need-chip"><input type="checkbox" name="needs" value="電商商品上架">電商商品上架</label>
-                <label class="need-chip"><input type="checkbox" name="needs" value="社群內容整理">社群內容整理</label>
-                <label class="need-chip"><input type="checkbox" name="needs" value="品牌視覺編排">品牌視覺編排</label>
-                <label class="need-chip"><input type="checkbox" name="needs" value="HTML 管理工具">HTML 管理工具</label>
-                <label class="need-chip"><input type="checkbox" name="needs" value="客製化印刷相關">客製化印刷相關</label>
-                <label class="need-chip"><input type="checkbox" name="needs" value="其他需求／報價">其他需求／報價</label>
-              </div>
-            </fieldset>
-            <div class="field full">
-              <label for="description">留言描述</label>
-              <textarea id="description" name="description" rows="4" placeholder="請分享您的委託需求、想法或想聊聊的內容..." required></textarea>
+            <div class="links">
+              <a class="link-card" href="https://vocus.cc/salon/summerm" target="_blank" rel="noopener">
+                <b>方格子沙龍 <span class="arrow">↗</span></b><span>vocus.cc/salon/summerm</span>
+              </a>
+              <a class="link-card" href="https://vocus.cc/pay/donate/67ed07d6fd89780001317d43" target="_blank" rel="noopener">
+                <b>方格子贊助 <span class="arrow">↗</span></b><span>支持 SummerM 的創作</span>
+              </a>
+              <a class="link-card" href="https://portaly.cc/3mmer" target="_blank" rel="noopener">
+                <b>Portaly <span class="arrow">↗</span></b><span>portaly.cc/3mmer</span>
+              </a>
+              <a class="link-card" href="https://buymeacoffee.com/summer3" target="_blank" rel="noopener">
+                <b>Buy Me a Coffee <span class="arrow">↗</span></b><span>buymeacoffee.com/summer3</span>
+              </a>
             </div>
           </div>
-          <p class="form-error" id="form-error" role="alert" hidden></p>
-          <button class="submit-btn" type="submit" id="contact-submit">送出需求訊息</button>
-        </form>
-        <div class="form-card success-box" id="contact-success" hidden>
-          <span class="success-icon" aria-hidden="true">💌</span>
-          <h3>謝謝您的訊息！</h3>
-          <p>訊息已成功寄到我的信箱，我會盡快為您送上熱騰騰的回信！🍵</p>
-          <button class="again-btn" type="button" id="contact-again">再次留言</button>
-        </div>
-        <div class="links">
-          <a class="link-card" href="https://vocus.cc/salon/summerm" target="_blank" rel="noopener">
-            <b>方格子沙龍 <span class="arrow">↗</span></b><span>vocus.cc/salon/summerm</span>
-          </a>
-          <a class="link-card" href="https://vocus.cc/pay/donate/67ed07d6fd89780001317d43" target="_blank" rel="noopener">
-            <b>方格子贊助 <span class="arrow">↗</span></b><span>支持 SummerM 的創作</span>
-          </a>
-          <a class="link-card" href="https://portaly.cc/3mmer" target="_blank" rel="noopener">
-            <b>Portaly <span class="arrow">↗</span></b><span>portaly.cc/3mmer</span>
-          </a>
-          <a class="link-card" href="https://buymeacoffee.com/summer3" target="_blank" rel="noopener">
-            <b>Buy Me a Coffee <span class="arrow">↗</span></b><span>buymeacoffee.com/summer3</span>
-          </a>
+          <div class="contact-form-col">
+            <form class="form-card" id="contact-form">
+              <div class="form-grid">
+                <div class="field">
+                  <label for="name">稱呼（或公司名稱）（必填）</label>
+                  <input type="text" id="name" name="name" placeholder="請輸入您的稱呼" required autocomplete="name">
+                </div>
+                <div class="field">
+                  <label for="email">Email（必填）</label>
+                  <input type="email" id="email" name="email" placeholder="your@email.com" required autocomplete="email">
+                </div>
+                <div class="field full">
+                  <label for="line">Line</label>
+                  <input type="text" id="line" name="line" placeholder="選填，例如：yaffashop2016">
+                </div>
+                <fieldset class="needs field full">
+                  <legend>需求類型（可多選）</legend>
+                  <div class="needs-chips">
+                    <label class="need-chip"><input type="checkbox" name="needs" value="網站建置／頁面整理">網站建置／頁面整理</label>
+                    <label class="need-chip"><input type="checkbox" name="needs" value="電商商品上架">電商商品上架</label>
+                    <label class="need-chip"><input type="checkbox" name="needs" value="社群內容整理">社群內容整理</label>
+                    <label class="need-chip"><input type="checkbox" name="needs" value="品牌視覺編排">品牌視覺編排</label>
+                    <label class="need-chip"><input type="checkbox" name="needs" value="HTML 管理工具">HTML 管理工具</label>
+                    <label class="need-chip"><input type="checkbox" name="needs" value="客製化印刷相關">客製化印刷相關</label>
+                    <label class="need-chip"><input type="checkbox" name="needs" value="其他需求／報價">其他需求／報價</label>
+                  </div>
+                </fieldset>
+                <div class="field full">
+                  <label for="description">留言描述</label>
+                  <textarea id="description" name="description" rows="4" placeholder="請分享您的委託需求、想法或想聊聊的內容..." required></textarea>
+                </div>
+              </div>
+              <p class="form-error" id="form-error" role="alert" hidden></p>
+              <button class="submit-btn" type="submit" id="contact-submit">送出需求訊息</button>
+            </form>
+            <div class="form-card success-box" id="contact-success" hidden>
+              <span class="success-icon" aria-hidden="true">💌</span>
+              <h3>謝謝您的訊息！</h3>
+              <p>訊息已成功寄到我的信箱，我會盡快為您送上熱騰騰的回信！🍵</p>
+              <button class="again-btn" type="button" id="contact-again">再次留言</button>
+            </div>
+          </div>
         </div>
       </div>
     </div>
