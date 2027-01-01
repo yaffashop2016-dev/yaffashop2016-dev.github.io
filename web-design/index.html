@@ -82,10 +82,30 @@
   .brand svg{flex:none}
   .brand small{display:block;font-size:11px;font-weight:500;color:var(--ink-soft);letter-spacing:.14em;line-height:1.2}
   .brand span{line-height:1.25}
-  .topnav{margin-left:auto;display:flex;align-items:center;gap:6px}
-  .topnav a{text-decoration:none;font-weight:700;font-size:15px;padding:9px 12px;border-radius:999px}
+  .topnav{margin-left:auto;display:flex;align-items:center;gap:6px;min-width:0}
+  .topnav a{text-decoration:none;font-weight:700;font-size:15px;padding:9px 12px;border-radius:999px;white-space:nowrap}
   .topnav a:hover{background:var(--bg-soft)}
-  @media (max-width:760px){.topnav a.navlink{display:none}}
+  .topnav a.homelink{
+    display:inline-flex;align-items:center;gap:6px;
+    border:1.5px solid var(--pink-soft);background:var(--card);
+    color:var(--pink-deep);font-weight:900;
+  }
+  .topnav a.homelink:hover{border-color:var(--pink);background:var(--bg-soft)}
+  .topnav a.homelink svg{flex:none}
+  .homelink .home-short{display:none}
+  @media (max-width:920px){.topnav a.navlink{display:none}}
+  @media (max-width:560px){
+    .topbar-in{gap:8px}
+    .brand{gap:8px;font-size:16px}
+    .brand svg{width:32px;height:32px}
+    .brand small{display:none}
+    .topnav{gap:6px}
+    .topnav a.homelink{padding:8px 10px;font-size:14px}
+    .topnav a.homelink svg{display:none}
+    .homelink .home-full{display:none}
+    .homelink .home-short{display:inline}
+    .topnav .btn-line{padding:7px 12px;font-size:14px}
+  }
 
   .btn{
     display:inline-flex;align-items:center;justify-content:center;gap:8px;
@@ -688,6 +708,15 @@
   .cta .line-id{margin-top:18px;font-weight:900;letter-spacing:.04em}
   footer{border-top:1px solid var(--line);padding:30px 0 40px;text-align:center;color:var(--ink-soft);font-size:15px}
   footer .fname{font-weight:900;color:var(--ink);font-size:17px;margin-bottom:4px}
+  footer .fname a{color:inherit;text-decoration:none}
+  footer .fname a:hover{color:var(--pink-deep);text-decoration:underline;text-underline-offset:3px}
+  footer .footer-home{margin-top:14px}
+  footer .footer-home a{
+    display:inline-flex;align-items:center;gap:7px;min-height:42px;
+    padding:8px 18px;border:1.5px solid var(--pink-soft);border-radius:999px;
+    background:var(--card);color:var(--pink-deep);font-weight:900;text-decoration:none;
+  }
+  footer .footer-home a:hover{border-color:var(--pink);background:var(--bg-soft)}
 
   /* content is always visible; no scroll-gated hiding */
   .show-grid>*,.ai-grid>*,.chooser>*,.feat-grid>*,.steps>*{min-width:0}
@@ -703,7 +732,7 @@
 
 <header class="topbar">
   <div class="wrap topbar-in">
-    <a class="brand" href="#top" aria-label="椏法工作室 Yaffa Studio">
+    <a class="brand" href="https://yaffashop2016-dev.github.io/" aria-label="回椏法工作室主頁">
       <svg width="40" height="40" viewBox="0 0 48 48" fill="none" aria-hidden="true">
         <circle cx="24" cy="24" r="22" fill="var(--pink-soft)"/>
         <path d="M8 24c3-9 6-9 8 0s5 13 8 0 5-16 8-4 4 8 8 4" stroke="var(--pink-deep)" stroke-width="3.2" stroke-linecap="round" fill="none"/>
@@ -715,6 +744,10 @@
       <a class="navlink" href="#pricing">價格方案</a>
       <a class="navlink" href="#maintenance">維護說明</a>
       <a class="navlink" href="#process">製作流程</a>
+      <a class="homelink" href="https://yaffashop2016-dev.github.io/" aria-label="回椏法工作室主頁">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        <span class="home-full">回椏法工作室主頁</span><span class="home-short">回主頁</span>
+      </a>
       <a class="btn btn-line btn-sm" href="https://lin.ee/qXy0cQM" target="_blank" rel="noopener">LINE 諮詢</a>
     </nav>
   </div>
@@ -1450,9 +1483,15 @@
 
 <footer>
   <div class="wrap">
-    <div class="fname">椏法工作室 Yaffa Studio／SummerM</div>
+    <div class="fname"><a href="https://yaffashop2016-dev.github.io/">椏法工作室 Yaffa Studio／SummerM</a></div>
     <div>網站建置 · 音樂與圖庫素材 · LINE AI 客服</div>
     <div>Instagram：@yaffa.studio.m　·　LINE：@482wdgfp</div>
+    <div class="footer-home">
+      <a href="https://yaffashop2016-dev.github.io/">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h14V9.5"/></svg>
+        回椏法工作室主頁
+      </a>
+    </div>
   </div>
 </footer>
 
